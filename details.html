@@ -85,38 +85,52 @@
       cursor: grabbing;
     }
 
-    .hero-natural {
-      animation: naturalMotion 18s ease-in-out infinite alternate;
+    .hero-wave {
+      animation: silkWave 14s ease-in-out infinite alternate;
       transform-origin: center center;
       will-change: transform;
     }
 
-    @keyframes naturalMotion {
+    @keyframes silkWave {
       0% {
-        transform: scale(1.02) translate3d(-0.8%, -0.5%, 0);
+        transform: scale(1.12) translate3d(-1.5%, -1%, 0) skewX(-1deg);
       }
       50% {
-        transform: scale(1.07) translate3d(0.8%, 0.4%, 0);
+        transform: scale(1.16) translate3d(1.5%, 1.2%, 0) skewX(1deg);
       }
       100% {
-        transform: scale(1.04) translate3d(-0.4%, 0.8%, 0);
+        transform: scale(1.13) translate3d(-1%, 1.5%, 0) skewY(0.8deg);
       }
     }
 
-    .forest-mist {
+    .logo-float {
+      animation: logoFloat 6s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes logoFloat {
+      from {
+        transform: translateY(-6px);
+      }
+      to {
+        transform: translateY(6px);
+      }
+    }
+
+    .hero-glow {
       background:
-        radial-gradient(50% 40% at 25% 75%, rgba(213, 179, 107, 0.08), transparent 70%),
-        radial-gradient(45% 35% at 75% 35%, rgba(230, 240, 233, 0.07), transparent 70%);
-      animation: mistDrift 14s ease-in-out infinite alternate;
+        radial-gradient(38% 35% at 28% 35%, rgba(213, 179, 107, 0.14), transparent 70%),
+        radial-gradient(40% 35% at 72% 68%, rgba(213, 179, 107, 0.11), transparent 70%);
+      animation: glowDrift 11s ease-in-out infinite alternate;
       pointer-events: none;
     }
 
-    @keyframes mistDrift {
+    @keyframes glowDrift {
       from {
-        transform: translate3d(-3%, 1%, 0) scale(1);
+        transform: translate3d(-3%, 2%, 0) scale(1);
       }
       to {
-        transform: translate3d(3%, -2%, 0) scale(1.06);
+        transform: translate3d(3%, -2%, 0) scale(1.08);
       }
     }
 
@@ -137,8 +151,8 @@
   <div id="app">
     <!-- 8. STICKY NAVIGATION -->
     <header
-      class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b"
-      :class="scrolled ? 'bg-deep/90 backdrop-blur-md border-gold/20 py-3 shadow-lg' : 'bg-transparent border-transparent py-5'">
+      class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b bg-deep/80 backdrop-blur-md border-gold/20"
+      :class="scrolled ? 'py-3 shadow-lg' : 'py-4'">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
         <a href="#home" class="flex items-center gap-3 group" aria-label="LTM — Live in the Moment">
           <img src="ltm-logo.png" alt="LTM Logo" class="h-11 w-auto object-contain drop-shadow-md">
@@ -187,10 +201,19 @@
 
     <!-- 2. HERO SECTION -->
     <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-deep">
-      <img src="hero-forest.jpg" alt="LTM — Live the Moment"
-        class="hero-natural absolute inset-0 w-full h-full object-cover">
-      <div class="forest-mist absolute inset-0"></div>
-      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-deep pointer-events-none"></div>
+      <img src="hero-wave.jpg" alt="LTM — Live in the Moment emerald silk wave backdrop"
+        class="hero-wave absolute inset-0 w-full h-full object-cover opacity-75">
+      <div class="hero-glow absolute inset-0"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-deep/70 via-forest/40 to-deep"></div>
+
+      <div class="hero-parallax relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
+        <img src="ltm-logo.png" alt="LTM — Live in the Moment"
+          class="hero-anim logo-float h-24 sm:h-28 w-auto mx-auto mb-8 object-contain drop-shadow-2xl">
+
+        <h1 class="hero-anim font-serif font-semibold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-cream leading-[0.98]">
+          LIVE IN THE<br><span class="text-gold italic font-medium">MOMENT.</span>
+        </h1>
+      </div>
     </section>
 
     <!-- 3. ABOUT US — THE MEANING BEHIND LTM -->
@@ -221,7 +244,7 @@
           </div>
         </div>
 
-        <div class="lg:col-span-6 reveal-up">
+        <div class="lg:col-span-6 reveal-up about-photo-parallax">
           <div class="relative rounded-3xl overflow-hidden border border-gold/30 shadow-2xl aspect-[4/5] max-w-lg mx-auto bg-deep">
             <img
               src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80"
@@ -824,10 +847,13 @@
           window.addEventListener('resize', onResize);
           onResize();
 
-          function animate() {
-            if (!isDown) targetRotY += 0.0022;
+          function animate(now) {
+            if (!isDown) targetRotY += 0.0025;
             rotY += (targetRotY - rotY) * 0.08;
             group.rotation.y = rotY;
+            centerLogo.position.y = Math.sin(now * 0.0015) * 0.14;
+            const pulse = 1.28 + Math.sin(now * 0.002) * 0.06;
+            centerLogo.scale.set(pulse, pulse, 1);
             renderer.render(scene, camera);
             requestAnimationFrame(animate);
           }
@@ -845,8 +871,60 @@
               y: 28,
               opacity: 0,
               duration: 0.9,
-              stagger: 0.12,
+              stagger: 0.14,
               ease: 'power3.out'
+            });
+
+            gsap.to('.hero-parallax', {
+              y: -70,
+              opacity: 0.25,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#home',
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+              }
+            });
+
+            gsap.fromTo('.about-photo-parallax',
+              { y: 30 },
+              {
+                y: -30,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: '#about',
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: true
+                }
+              }
+            );
+
+            gsap.from('#events article', {
+              y: 40,
+              opacity: 0,
+              duration: 0.75,
+              stagger: 0.1,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#events',
+                start: 'top 72%',
+                once: true
+              }
+            });
+
+            gsap.from('#team article', {
+              y: 40,
+              opacity: 0,
+              duration: 0.75,
+              stagger: 0.1,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#team',
+                start: 'top 75%',
+                once: true
+              }
             });
 
             document.querySelectorAll('.reveal-up').forEach((el) => {
