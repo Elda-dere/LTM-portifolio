@@ -161,7 +161,7 @@
     /* ================= STORY & STAGE ================= */
     #story {
       position: relative;
-      height: 260vh;
+      height: 440vh;
     }
 
     .stage {
@@ -1934,13 +1934,13 @@ ELEV 842 M</pre>
         const rect = story.getBoundingClientRect();
         const maxScroll = Math.max(1, story.offsetHeight - window.innerHeight);
         const p = clamp(-rect.top / maxScroll);
-        sp += (p - sp) * (1 - Math.pow(.86, dt / 16.7));
+        sp += (p - sp) * (1 - Math.pow(.91, dt / 16.7));
         if (Math.abs(p - sp) < .0002) sp = p;
 
         sx += (mx - sx) * .06;
         sy += (my - sy) * .06;
 
-        const vp = ease(seg(sp, .05, .70));
+        const vp = ease(seg(sp, .04, .68));
         want = Math.round(vp * (NF - 1));
         drawWant();
 
@@ -1989,13 +1989,13 @@ ELEV 842 M</pre>
         fog.style.opacity = fg.toFixed(3);
         fog.style.transform = `translate3d(calc(${((fg - 1) * 18).toFixed(2)}vw + ${(sx * -10).toFixed(2)}vw), ${(sy * -6).toFixed(2)}px, 0)`;
 
-        /* L2: LTM Vision Full-Bleed Image (stays visible into portfolio) */
-        const vIn = seg(sp, .45, .75);
+        /* L2: LTM Vision Full-Bleed Image (slow, silky reveal into portfolio) */
+        const vIn = seg(sp, .42, .85);
         const vVis = vIn > 0;
         l2.style.visibility = vVis ? 'visible' : 'hidden';
         if (vVis) {
           const op = ease(vIn);
-          const sc = 1.06 - 0.06 * ease(vIn);
+          const sc = 1.08 - 0.08 * ease(vIn);
           l2.style.opacity = op.toFixed(3);
           l2.style.transform = `translate3d(${(-sx * 12).toFixed(2)}px, ${(-sy * 8).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
         }
