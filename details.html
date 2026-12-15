@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LTM — Live in the Moment | Event Management &amp; Technology</title>
+  <meta name="description"
+    content="LTM (Live in the Moment) is an event management and technology company creating unforgettable weddings, corporate gatherings, conferences, and cultural celebrations.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#06432F',
+            deep: '#10271F',
+            gold: '#D5B36B',
+            cream: '#F5F0E5'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <style>
+    :root {
+      --forest: #06432F;
+      --deep: #10271F;
+      --gold: #D5B36B;
+      --cream: #F5F0E5;
+    }
+
+    body {
+      background-color: var(--deep);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 3D Spiral Showcase Canvas from index.html */
+    #showcase3dWrap {
+      position: relative;
+      height: 520px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #09523a 0%, #06432F 55%, #10271F 100%);
+      border: 1px solid rgba(213, 179, 107, 0.25);
+    }
+
+    #showcase3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #showcase3d:active {
+      cursor: grabbing;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <!-- 8. STICKY NAVIGATION -->
+    <header
+      class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b"
+      :class="scrolled ? 'bg-deep/90 backdrop-blur-md border-gold/20 py-3 shadow-lg' : 'bg-transparent border-transparent py-5'">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3 group" aria-label="LTM — Live in the Moment">
+          <img src="ltm-logo.png" alt="LTM Logo" class="h-11 w-auto object-contain drop-shadow-md">
+          <span class="hidden sm:inline-block font-serif text-lg tracking-wide text-cream group-hover:text-gold transition-colors">
+            Live in the Moment
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-cream/90" aria-label="Primary">
+          <a href="#home" class="hover:text-gold transition-colors">Home</a>
+          <a href="#about" class="hover:text-gold transition-colors">About</a>
+          <a href="#events" class="hover:text-gold transition-colors">Our Events</a>
+          <a href="#team" class="hover:text-gold transition-colors">Our Team</a>
+          <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#contact"
+            class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-gold text-deep font-semibold text-xs uppercase tracking-wider hover:bg-cream transition-colors">
+            Contact Us
+          </a>
+          <button @click="mobileMenu = !mobileMenu" type="button"
+            class="md:hidden p-2 rounded-lg border border-gold/30 text-cream hover:text-gold"
+            aria-label="Toggle navigation menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path v-if="!mobileMenu" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+              <path v-else stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div v-show="mobileMenu" class="md:hidden bg-deep/95 backdrop-blur-lg border-t border-gold/20 px-6 py-5 space-y-4">
+        <a @click="mobileMenu = false" href="#home" class="block text-base text-cream hover:text-gold">Home</a>
+        <a @click="mobileMenu = false" href="#about" class="block text-base text-cream hover:text-gold">About</a>
+        <a @click="mobileMenu = false" href="#events" class="block text-base text-cream hover:text-gold">Our Events</a>
+        <a @click="mobileMenu = false" href="#team" class="block text-base text-cream hover:text-gold">Our Team</a>
+        <a @click="mobileMenu = false" href="#contact" class="block text-base text-cream hover:text-gold">Contact</a>
+        <a @click="mobileMenu = false" href="#contact"
+          class="inline-block w-full text-center px-5 py-2.5 rounded-full bg-gold text-deep font-semibold text-xs uppercase tracking-wider">
+          Contact Us
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-deep">
+      <img src="hero-ltm.jpg" alt="LTM — Live in the Moment celebration backdrop"
+        class="absolute inset-0 w-full h-full object-cover opacity-55 scale-105">
+      <div class="absolute inset-0 bg-gradient-to-b from-deep/80 via-forest/55 to-deep"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
+        <div class="hero-anim inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-deep/60 text-gold text-xs uppercase tracking-[0.22em] mb-7">
+          LTM · Event Management &amp; Technology
+        </div>
+
+        <h1 class="hero-anim font-serif font-semibold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-cream leading-[0.98] mb-7">
+          LIVE IN THE<br><span class="text-gold italic font-medium">MOMENT.</span>
+        </h1>
+
+        <p class="hero-anim max-w-2xl mx-auto text-base sm:text-lg text-cream/85 leading-relaxed mb-10">
+          We create unforgettable experiences, bring people together, and turn meaningful moments into lasting memories.
+        </p>
+
+        <div class="hero-anim flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#events"
+            class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold text-deep font-semibold text-sm uppercase tracking-wider hover:bg-cream transition-all shadow-lg shadow-black/30">
+            Explore Our Events
+          </a>
+          <a href="#contact"
+            class="w-full sm:w-auto px-8 py-4 rounded-full border border-gold/60 text-cream font-semibold text-sm uppercase tracking-wider hover:bg-gold hover:text-deep transition-all">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT US — THE MEANING BEHIND LTM -->
+    <section id="about" class="py-24 sm:py-32 bg-forest/40 border-y border-gold/15">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-6 reveal-up space-y-6">
+          <div class="text-gold text-xs uppercase tracking-[0.24em] font-semibold">About Us</div>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream leading-tight">
+            Why <span class="italic text-gold">Live in the Moment?</span>
+          </h2>
+
+          <div class="space-y-4 text-cream/85 text-base sm:text-lg leading-relaxed">
+            <p>
+              LTM stands for Live in the Moment. We believe that life is made up of special moments that deserve to be
+              experienced, celebrated, and remembered.
+            </p>
+            <p>
+              Whether it is a wedding, a corporate gathering, a conference, or a special celebration, every moment has
+              a story worth creating.
+            </p>
+            <p>
+              That is why we do what we do. We bring people together, create meaningful experiences, and help them
+              enjoy every moment without worrying about the details.
+            </p>
+            <p class="text-gold font-medium">
+              Our name represents our purpose: helping people live in, enjoy, and remember their most important moments.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 reveal-up">
+          <div class="relative rounded-3xl overflow-hidden border border-gold/30 shadow-2xl aspect-[4/5] max-w-lg mx-auto bg-deep">
+            <img
+              src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80"
+              alt="Placeholder: Guests celebrating a memorable evening event"
+              class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-deep/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest text-gold font-semibold">Placeholder Event Photo</span>
+              <span class="text-xs text-cream/70">Replace with LTM photo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR EVENTS & PROJECTS — 3D SHOWCASE + HORIZONTAL GALLERY -->
+    <section id="events" class="py-24 sm:py-32 bg-deep">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
+          <div>
+            <div class="text-gold text-xs uppercase tracking-[0.24em] font-semibold mb-3">Our Events &amp; Projects</div>
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream">Moments We've Created</h2>
+          </div>
+          <p class="max-w-md text-cream/80 text-base leading-relaxed">
+            Every event tells a story. Explore some of the moments and experiences we have brought to life.
+          </p>
+        </div>
+
+        <!-- 3D Photo Showcase (adapted from index.html Three.js Spiral) -->
+        <div class="mb-14 reveal-up">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">
+              3D Interactive Photo Showcase · Drag or Scroll to Rotate
+            </span>
+            <span class="text-xs text-cream/65">Sample Placeholders — Click a card below for details</span>
+          </div>
+          <div id="showcase3dWrap">
+            <canvas id="showcase3d"></canvas>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2.5 mb-8 reveal-up">
+          <button v-for="cat in categories" :key="cat" @click="selectedCategory = cat" type="button"
+            class="px-4 py-2 rounded-full text-xs uppercase tracking-wider font-medium border transition-colors"
+            :class="selectedCategory === cat ? 'bg-gold text-deep border-gold' : 'border-gold/30 text-cream/80 hover:border-gold hover:text-gold'">
+            {{ cat }}
+          </button>
+        </div>
+
+        <!-- Horizontal Scrollable Event Cards -->
+        <div ref="eventsTrack"
+          class="flex gap-6 overflow-x-auto no-scrollbar pb-6 snap-x snap-mandatory cursor-grab active:cursor-grabbing"
+          @mousedown="startDrag($event, 'eventsTrack')" @mousemove="onDrag($event, 'eventsTrack')"
+          @mouseup="stopDrag" @mouseleave="stopDrag">
+          <article v-for="ev in filteredEvents" :key="ev.id" @click="openEvent(ev)"
+            class="snap-start flex-none w-[82vw] sm:w-[420px] rounded-2xl overflow-hidden bg-forest/60 border border-gold/25 hover:border-gold transition-all duration-300 group cursor-pointer shadow-xl">
+            <div class="relative h-64 overflow-hidden">
+              <img :src="ev.image" :alt="ev.title"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep/80 via-transparent to-transparent"></div>
+              <span
+                class="absolute top-4 left-4 px-3 py-1 rounded-full bg-deep/85 border border-gold/40 text-gold text-[11px] uppercase tracking-wider font-semibold">
+                {{ ev.category }}
+              </span>
+            </div>
+            <div class="p-6">
+              <div class="text-[11px] uppercase tracking-widest text-cream/55 mb-1">{{ ev.sampleNote }}</div>
+              <h3 class="font-serif text-2xl text-cream group-hover:text-gold transition-colors mb-2">{{ ev.title }}</h3>
+              <p class="text-sm text-cream/75 leading-relaxed mb-4">{{ ev.summary }}</p>
+              <span class="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-gold">
+                View Sample Gallery <span>→</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MEET OUR TEAM — HORIZONTAL TEAM SLIDER -->
+    <section id="team" class="py-24 sm:py-32 bg-forest/35 border-y border-gold/15">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+          <div>
+            <div class="text-gold text-xs uppercase tracking-[0.24em] font-semibold mb-3">Meet Our Team</div>
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-cream mb-4">
+              The People Behind Every Moment
+            </h2>
+            <p class="max-w-xl text-cream/80 text-base leading-relaxed">
+              Behind every successful event is a team of passionate people working together to make it happen.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button @click="slideTeam(-1)" type="button" aria-label="Previous team member"
+              class="w-12 h-12 rounded-full border border-gold/50 text-cream hover:bg-gold hover:text-deep transition-colors flex items-center justify-center text-lg">
+              ←
+            </button>
+            <button @click="slideTeam(1)" type="button" aria-label="Next team member"
+              class="w-12 h-12 rounded-full border border-gold/50 text-cream hover:bg-gold hover:text-deep transition-colors flex items-center justify-center text-lg">
+              →
+            </button>
+          </div>
+        </div>
+
+        <div ref="teamTrack"
+          class="flex gap-6 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory cursor-grab active:cursor-grabbing"
+          @mousedown="startDrag($event, 'teamTrack')" @mousemove="onDrag($event, 'teamTrack')"
+          @mouseup="stopDrag" @mouseleave="stopDrag">
+          <article v-for="member in team" :key="member.role"
+            class="snap-start flex-none w-[78vw] sm:w-[300px] rounded-2xl overflow-hidden bg-deep border border-gold/25 hover:border-gold transition-all duration-300 group">
+            <div class="relative aspect-[3/4] overflow-hidden bg-forest/60">
+              <img :src="member.portrait" :alt="member.role + ' placeholder portrait'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep via-transparent to-transparent"></div>
+              <span
+                class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold text-deep text-[11px] uppercase tracking-wider font-bold">
+                {{ member.role }}
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl text-cream mb-1">{{ member.name }}</h3>
+              <div class="text-xs uppercase tracking-widest text-gold font-semibold mb-3">{{ member.role }}</div>
+              <p class="text-sm text-cream/75 leading-relaxed">{{ member.intro }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT US -->
+    <section id="contact" class="py-24 sm:py-32 bg-deep">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 reveal-up space-y-6">
+          <div class="text-gold text-xs uppercase tracking-[0.24em] font-semibold">Contact Us</div>
+          <h2 class="font-serif text-4xl sm:text-5xl text-cream leading-tight">
+            Let's Create Something <span class="italic text-gold">Memorable Together.</span>
+          </h2>
+          <p class="text-cream/80 text-base leading-relaxed">
+            Planning a wedding, organizing a corporate event, or looking for a creative team to bring your idea to life?
+            We would love to hear from you.
+          </p>
+
+          <div class="pt-4 space-y-4 border-t border-gold/20 text-sm">
+            <div>
+              <div class="text-gold text-xs uppercase tracking-widest font-semibold mb-1">Phone Number</div>
+              <div class="text-cream/85">[+000 000 000 000 — Replace with LTM Phone]</div>
+            </div>
+            <div>
+              <div class="text-gold text-xs uppercase tracking-widest font-semibold mb-1">Email Address</div>
+              <div class="text-cream/85">[contact@ltm-company.example — Replace with LTM Email]</div>
+            </div>
+            <div>
+              <div class="text-gold text-xs uppercase tracking-widest font-semibold mb-1">Office Location</div>
+              <div class="text-cream/85">[Office Address Placeholder — City, Country]</div>
+            </div>
+            <div>
+              <div class="text-gold text-xs uppercase tracking-widest font-semibold mb-2">Social Media</div>
+              <div class="flex flex-wrap gap-4 text-cream/80">
+                <a href="#contact" class="hover:text-gold underline underline-offset-4">Instagram (Placeholder)</a>
+                <a href="#contact" class="hover:text-gold underline underline-offset-4">LinkedIn (Placeholder)</a>
+                <a href="#contact" class="hover:text-gold underline underline-offset-4">TikTok (Placeholder)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal-up">
+          <form @submit.prevent="submitForm"
+            class="rounded-3xl p-6 sm:p-10 bg-forest/45 border border-gold/25 shadow-2xl space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gold font-semibold mb-2" for="fullName">
+                  Full Name *
+                </label>
+                <input id="fullName" v-model="form.fullName" type="text" required placeholder="Your full name"
+                  class="w-full px-4 py-3 rounded-xl bg-deep/80 border border-gold/25 text-cream placeholder-cream/40 focus:outline-none focus:border-gold">
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gold font-semibold mb-2" for="email">
+                  Email Address *
+                </label>
+                <input id="email" v-model="form.email" type="email" required placeholder="you@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-deep/80 border border-gold/25 text-cream placeholder-cream/40 focus:outline-none focus:border-gold">
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gold font-semibold mb-2" for="phone">
+                  Phone Number *
+                </label>
+                <input id="phone" v-model="form.phone" type="tel" required placeholder="+000 000 0000"
+                  class="w-full px-4 py-3 rounded-xl bg-deep/80 border border-gold/25 text-cream placeholder-cream/40 focus:outline-none focus:border-gold">
+              </div>
+              <div>
+                <label class="block text-xs uppercase tracking-wider text-gold font-semibold mb-2" for="service">
+                  Service Interested In *
+                </label>
+                <select id="service" v-model="form.service" required
+                  class="w-full px-4 py-3 rounded-xl bg-deep/80 border border-gold/25 text-cream focus:outline-none focus:border-gold">
+                  <option value="" disabled>Select a service</option>
+                  <option>Wedding Planning</option>
+                  <option>Corporate Events</option>
+                  <option>Conferences &amp; Seminars</option>
+                  <option>Social &amp; Cultural Events</option>
+                  <option>Technology &amp; Digital Services</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-gold font-semibold mb-2" for="eventDate">
+                Event Date (Optional)
+              </label>
+              <input id="eventDate" v-model="form.eventDate" type="date"
+                class="w-full px-4 py-3 rounded-xl bg-deep/80 border border-gold/25 text-cream focus:outline-none focus:border-gold">
+            </div>
+
+            <div>
+              <label class="block text-xs uppercase tracking-wider text-gold font-semibold mb-2" for="message">
+                Message *
+              </label>
+              <textarea id="message" v-model="form.message" rows="4" required
+                placeholder="Tell us about your event, vision, and goals..."
+                class="w-full px-4 py-3 rounded-xl bg-deep/80 border border-gold/25 text-cream placeholder-cream/40 focus:outline-none focus:border-gold"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-4 rounded-full bg-gold text-deep font-bold text-sm uppercase tracking-widest hover:bg-cream transition-colors">
+              {{ submitted ? 'Message Prepared ✓' : 'Send Message' }}
+            </button>
+            <p v-if="submitted" class="text-center text-sm text-gold">
+              Thank you! Connect your backend or email endpoint to deliver inquiries directly.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-[#091913] border-t border-gold/20 py-14">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 grid md:grid-cols-4 gap-10">
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="ltm-logo.png" alt="LTM Logo" class="h-11 w-auto">
+            <div>
+              <div class="font-serif text-2xl text-cream">LTM</div>
+              <div class="text-xs uppercase tracking-[0.2em] text-gold">Live in the Moment</div>
+            </div>
+          </div>
+          <p class="max-w-md text-sm text-cream/70 leading-relaxed">
+            An event management and technology company dedicated to bringing people together and turning meaningful
+            occasions into lasting memories.
+          </p>
+        </div>
+
+        <div>
+          <div class="text-xs uppercase tracking-widest text-gold font-semibold mb-4">Navigation</div>
+          <ul class="space-y-2.5 text-sm text-cream/75">
+            <li><a href="#home" class="hover:text-gold">Home</a></li>
+            <li><a href="#about" class="hover:text-gold">About</a></li>
+            <li><a href="#events" class="hover:text-gold">Our Events</a></li>
+            <li><a href="#team" class="hover:text-gold">Our Team</a></li>
+            <li><a href="#contact" class="hover:text-gold">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="text-xs uppercase tracking-widest text-gold font-semibold mb-4">Contact</div>
+          <ul class="space-y-2.5 text-sm text-cream/75">
+            <li>[Phone Placeholder]</li>
+            <li>[Email Placeholder]</li>
+            <li>[Office Location Placeholder]</li>
+          </ul>
+          <div class="flex gap-3 mt-4 text-gold text-xs uppercase tracking-wider">
+            <a href="#contact" class="hover:text-cream">IG</a>
+            <a href="#contact" class="hover:text-cream">LI</a>
+            <a href="#contact" class="hover:text-cream">TT</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 mt-12 pt-6 border-t border-gold/10 flex flex-col sm:flex-row justify-between gap-4 text-xs text-cream/55">
+        <span>© 2026 LTM — Live in the Moment. All rights reserved.</span>
+        <span>Event Management &amp; Technology</span>
+      </div>
+    </footer>
+
+    <!-- EVENT GALLERY / DETAILS MODAL -->
+    <div v-if="activeEvent" @click.self="activeEvent = null"
+      class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="bg-deep border border-gold/40 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+        <div class="relative h-72 sm:h-80">
+          <img :src="activeEvent.image" :alt="activeEvent.title" class="w-full h-full object-cover">
+          <button @click="activeEvent = null" type="button" aria-label="Close modal"
+            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-deep/85 border border-gold/40 text-cream hover:text-gold flex items-center justify-center">
+            ✕
+          </button>
+          <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-gold text-deep text-xs uppercase tracking-wider font-bold">
+            {{ activeEvent.category }}
+          </span>
+        </div>
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="text-xs uppercase tracking-widest text-gold">{{ activeEvent.sampleNote }}</div>
+          <h3 class="font-serif text-3xl text-cream">{{ activeEvent.title }}</h3>
+          <p class="text-cream/80 leading-relaxed">{{ activeEvent.details }}</p>
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <img v-for="(gImg, gi) in activeEvent.gallery" :key="gi" :src="gImg" :alt="activeEvent.title + ' gallery photo'"
+              class="h-24 w-full object-cover rounded-xl border border-gold/25">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, onMounted, onUnmounted } = Vue;
+
+    createApp({
+      setup() {
+        const scrolled = ref(false);
+        const mobileMenu = ref(false);
+        const selectedCategory = ref('All');
+        const activeEvent = ref(null);
+        const submitted = ref(false);
+
+        const eventsTrack = ref(null);
+        const teamTrack = ref(null);
+
+        const form = ref({
+          fullName: '',
+          email: '',
+          phone: '',
+          service: '',
+          eventDate: '',
+          message: ''
+        });
+
+        const categories = [
+          'All',
+          'Weddings',
+          'Corporate Events',
+          'Conferences & Seminars',
+          'Cultural Events',
+          'Social Celebrations',
+          'Other Special Events'
+        ];
+
+        const events = ref([
+          {
+            id: 1,
+            title: 'Sample Wedding Celebration',
+            category: 'Weddings',
+            sampleNote: 'Sample Placeholder — Replace with LTM Wedding Project',
+            summary: 'Full-service ceremony styling, guest flow coordination, and evening reception production.',
+            details: 'This is a sample placeholder entry demonstrating how completed LTM wedding productions, photography galleries, and event highlights will be presented once real LTM event photos are added.',
+            image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80'
+            ]
+          },
+          {
+            id: 2,
+            title: 'Sample Corporate Gala',
+            category: 'Corporate Events',
+            sampleNote: 'Sample Placeholder — Replace with LTM Corporate Project',
+            summary: 'Executive summit staging, live AV direction, and branded hospitality.',
+            details: 'Sample placeholder showcasing corporate event capabilities including lighting, stage technology, and guest experience management.',
+            image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=600&q=80'
+            ]
+          },
+          {
+            id: 3,
+            title: 'Sample Annual Conference',
+            category: 'Conferences & Seminars',
+            sampleNote: 'Sample Placeholder — Replace with LTM Conference Project',
+            summary: 'Multi-track keynote production, digital registration, and interactive delegate experiences.',
+            details: 'Sample placeholder illustrating conference and seminar planning with seamless check-in technology and stage production.',
+            image: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1000&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80'
+            ]
+          },
+          {
+            id: 4,
+            title: 'Sample Cultural Showcase',
+            category: 'Cultural Events',
+            sampleNote: 'Sample Placeholder — Replace with LTM Cultural Event',
+            summary: 'Heritage celebration featuring curated stage lighting, live performance, and community dining.',
+            details: 'Sample placeholder for cultural showcases celebrating tradition, artistry, and community gathering.',
+            image: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80'
+            ]
+          },
+          {
+            id: 5,
+            title: 'Sample Milestone Dinner',
+            category: 'Social Celebrations',
+            sampleNote: 'Sample Placeholder — Replace with LTM Social Celebration',
+            summary: 'Intimate candlelit reception design, table styling, and curated entertainment.',
+            details: 'Sample placeholder for private milestone celebrations, anniversaries, and social banquets.',
+            image: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80'
+            ]
+          },
+          {
+            id: 6,
+            title: 'Sample Special Production',
+            category: 'Other Special Events',
+            sampleNote: 'Sample Placeholder — Replace with LTM Special Event',
+            summary: 'Bespoke experiential pop-up integrating interactive lighting and event technology.',
+            details: 'Sample placeholder highlighting LTM’s technology-driven experiential productions and custom activations.',
+            image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1000&q=80',
+            gallery: [
+              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=600&q=80',
+              'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80'
+            ]
+          }
+        ]);
+
+        const filteredEvents = computed(() =>
+          selectedCategory.value === 'All'
+            ? events.value
+            : events.value.filter((e) => e.category === selectedCategory.value)
+        );
+
+        const team = ref([
+          {
+            role: 'President',
+            name: '[Full Name Placeholder]',
+            intro: 'Placeholder introduction — replace with LTM President bio and portrait.',
+            portrait: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80'
+          },
+          {
+            role: 'Vice President',
+            name: '[Full Name Placeholder]',
+            intro: 'Placeholder introduction — replace with LTM Vice President bio and portrait.',
+            portrait: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80'
+          },
+          {
+            role: 'Coordinator',
+            name: '[Full Name Placeholder]',
+            intro: 'Placeholder introduction — replace with LTM Coordinator bio and portrait.',
+            portrait: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=80'
+          },
+          {
+            role: 'Secretary',
+            name: '[Full Name Placeholder]',
+            intro: 'Placeholder introduction — replace with LTM Secretary bio and portrait.',
+            portrait: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=80'
+          },
+          {
+            role: 'Finance Manager',
+            name: '[Full Name Placeholder]',
+            intro: 'Placeholder introduction — replace with LTM Finance Manager bio and portrait.',
+            portrait: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80'
+          }
+        ]);
+
+        /* Drag-to-scroll for horizontal showcases */
+        let dragging = false;
+        let dragStartX = 0;
+        let dragScrollLeft = 0;
+
+        function startDrag(e, refName) {
+          const el = refName === 'eventsTrack' ? eventsTrack.value : teamTrack.value;
+          if (!el) return;
+          dragging = true;
+          dragStartX = e.pageX - el.offsetLeft;
+          dragScrollLeft = el.scrollLeft;
+        }
+
+        function onDrag(e, refName) {
+          if (!dragging) return;
+          const el = refName === 'eventsTrack' ? eventsTrack.value : teamTrack.value;
+          if (!el) return;
+          e.preventDefault();
+          const x = e.pageX - el.offsetLeft;
+          el.scrollLeft = dragScrollLeft - (x - dragStartX) * 1.4;
+        }
+
+        function stopDrag() {
+          dragging = false;
+        }
+
+        function slideTeam(dir) {
+          if (!teamTrack.value) return;
+          teamTrack.value.scrollBy({ left: dir * 324, behavior: 'smooth' });
+        }
+
+        function openEvent(ev) {
+          activeEvent.value = ev;
+        }
+
+        function submitForm() {
+          submitted.value = true;
+        }
+
+        function handleScroll() {
+          scrolled.value = window.scrollY > 40;
+        }
+
+        /* 3D Spiral Photo Showcase (from index.html / landing.html) */
+        function init3DShowcase() {
+          const canvas = document.getElementById('showcase3d');
+          const wrap = document.getElementById('showcase3dWrap');
+          if (!canvas || !wrap || !window.THREE) return;
+
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+          camera.position.set(0, 0.4, 8.6);
+
+          const group = new THREE.Group();
+          scene.add(group);
+
+          const loader = new THREE.TextureLoader();
+          loader.setCrossOrigin('anonymous');
+
+          const total = events.value.length;
+          const radius = 3.2;
+          const cardPlanes = [];
+
+          events.value.forEach((ev, i) => {
+            const tex = loader.load(ev.image);
+            const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
+            const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 1.55), mat);
+            const angle = (i / total) * Math.PI * 2;
+            mesh.position.set(Math.sin(angle) * radius, (i - (total - 1) / 2) * 0.35, Math.cos(angle) * radius);
+            mesh.lookAt(0, mesh.position.y, 0);
+            mesh.rotateY(Math.PI);
+            mesh.userData = { event: ev };
+            group.add(mesh);
+            cardPlanes.push(mesh);
+          });
+
+          const logoTex = loader.load('ltm-logo.png');
+          const centerLogo = new THREE.Sprite(new THREE.SpriteMaterial({ map: logoTex, transparent: true }));
+          centerLogo.scale.set(1.3, 1.3, 1);
+          scene.add(centerLogo);
+
+          let rotY = 0;
+          let targetRotY = 0;
+          let isDown = false;
+          let lastX = 0;
+
+          canvas.addEventListener('pointerdown', (e) => {
+            isDown = true;
+            lastX = e.clientX;
+          });
+          window.addEventListener('pointerup', () => { isDown = false; });
+          window.addEventListener('pointermove', (e) => {
+            if (!isDown) return;
+            targetRotY += (e.clientX - lastX) * 0.008;
+            lastX = e.clientX;
+          }, { passive: true });
+
+          function onResize() {
+            const w = wrap.clientWidth;
+            const h = wrap.clientHeight;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+          }
+          window.addEventListener('resize', onResize);
+          onResize();
+
+          function animate() {
+            if (!isDown) targetRotY += 0.0022;
+            rotY += (targetRotY - rotY) * 0.08;
+            group.rotation.y = rotY;
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+          }
+          requestAnimationFrame(animate);
+        }
+
+        onMounted(() => {
+          window.addEventListener('scroll', handleScroll, { passive: true });
+          handleScroll();
+          init3DShowcase();
+
+          if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.from('.hero-anim', {
+              y: 28,
+              opacity: 0,
+              duration: 0.9,
+              stagger: 0.12,
+              ease: 'power3.out'
+            });
+
+            document.querySelectorAll('.reveal-up').forEach((el) => {
+              gsap.from(el, {
+                y: 36,
+                opacity: 0,
+                duration: 0.85,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: el,
+                  start: 'top 84%',
+                  once: true
+                }
+              });
+            });
+          }
+        });
+
+        onUnmounted(() => {
+          window.removeEventListener('scroll', handleScroll);
+        });
+
+        return {
+          scrolled,
+          mobileMenu,
+          categories,
+          selectedCategory,
+          filteredEvents,
+          team,
+          eventsTrack,
+          teamTrack,
+          activeEvent,
+          form,
+          submitted,
+          startDrag,
+          onDrag,
+          stopDrag,
+          slideTeam,
+          openEvent,
+          submitForm
+        };
+      }
+    }).mount('#app');
+  </script>
+</body>
+
+</html>
