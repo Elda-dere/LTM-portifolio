@@ -530,18 +530,11 @@
           class="max-h-[68vh] max-w-full w-auto object-contain rounded-2xl shadow-2xl border border-gold/25">
       </div>
 
-      <div class="max-w-4xl mx-auto w-full flex flex-col md:flex-row md:items-end justify-between gap-6 border-t border-gold/20 pt-5">
+      <div class="max-w-4xl mx-auto w-full border-t border-gold/20 pt-5">
         <div class="space-y-1.5">
           <h3 class="font-serif text-3xl sm:text-4xl text-cream">{{ activeEvent.title }}</h3>
           <p class="text-sm sm:text-base text-gold font-medium">{{ activeEvent.summary }}</p>
           <p class="text-xs sm:text-sm text-cream/75 max-w-2xl leading-relaxed">{{ activeEvent.details }}</p>
-        </div>
-        <div class="flex gap-2.5 shrink-0">
-          <button v-for="(gImg, gi) in activeEvent.gallery" :key="gi" @click="activeImage = gImg" type="button"
-            class="rounded-xl overflow-hidden border-2 transition-all"
-            :class="(activeImage || activeEvent.image) === gImg ? 'border-gold scale-105' : 'border-gold/25 opacity-70 hover:opacity-100'">
-            <img :src="gImg" :alt="activeEvent.title + ' photo ' + (gi + 1)" class="w-16 h-12 object-cover">
-          </button>
         </div>
       </div>
     </div>
