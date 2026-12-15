@@ -1883,15 +1883,6 @@
         const ribbon = new THREE.Mesh(ribbonGeo, matEmerald);
         spiralGroup.add(ribbon);
 
-        /* Moving pearl sphere rolling along the spiral steps */
-        const sphereMat = new THREE.MeshStandardMaterial({
-          color: 0xf4f2eb,
-          roughness: 0.16,
-          metalness: 0.08
-        });
-        const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.46, 36, 36), sphereMat);
-        spiralGroup.add(sphere);
-
         function resize() {
           const w = window.innerWidth;
           const h = window.innerHeight;
@@ -1915,17 +1906,7 @@
           my = e.clientY / window.innerHeight - 0.5;
         }, { passive: true });
 
-        function animate(now) {
-          /* Continuously glide & roll up and down the spiral staircase */
-          const wave = 0.5 - 0.5 * Math.cos(now * 0.00075);
-          const sT = 0.12 + 0.76 * wave;
-          const sAngle = sT * Math.PI * 2 * turns - 1.1;
-          const sY = (sT - 0.5) * totalHeight + 0.62;
-          const sR = 2.45;
-          sphere.position.set(Math.cos(sAngle) * sR, sY, Math.sin(sAngle) * sR);
-          sphere.rotation.x = sT * 18;
-          sphere.rotation.z = -sT * 12;
-
+        function animate() {
           spiralGroup.rotation.y += (mx * 0.28 - spiralGroup.rotation.y) * 0.05;
           spiralGroup.rotation.x += (my * 0.12 - spiralGroup.rotation.x) * 0.05;
           renderer.render(scene, camera);
