@@ -85,40 +85,38 @@
       cursor: grabbing;
     }
 
-    .hero-wave {
-      animation: silkWave 14s ease-in-out infinite alternate;
+    .hero-natural {
+      animation: naturalMotion 18s ease-in-out infinite alternate;
       transform-origin: center center;
       will-change: transform;
     }
 
-    @keyframes silkWave {
+    @keyframes naturalMotion {
       0% {
-        transform: scale(1.12) translate3d(-1.5%, -1%, 0) skewX(-1deg);
+        transform: scale(1.02) translate3d(-0.8%, -0.5%, 0);
       }
       50% {
-        transform: scale(1.16) translate3d(1.5%, 1.2%, 0) skewX(1deg);
+        transform: scale(1.07) translate3d(0.8%, 0.4%, 0);
       }
       100% {
-        transform: scale(1.13) translate3d(-1%, 1.5%, 0) skewY(0.8deg);
+        transform: scale(1.04) translate3d(-0.4%, 0.8%, 0);
       }
     }
 
-    .logo-spin-wrap {
-      perspective: 900px;
+    .forest-mist {
+      background:
+        radial-gradient(50% 40% at 25% 75%, rgba(213, 179, 107, 0.08), transparent 70%),
+        radial-gradient(45% 35% at 75% 35%, rgba(230, 240, 233, 0.07), transparent 70%);
+      animation: mistDrift 14s ease-in-out infinite alternate;
+      pointer-events: none;
     }
 
-    .logo-spin-360 {
-      animation: spin360 8s linear infinite;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    @keyframes spin360 {
+    @keyframes mistDrift {
       from {
-        transform: rotateY(0deg);
+        transform: translate3d(-3%, 1%, 0) scale(1);
       }
       to {
-        transform: rotateY(360deg);
+        transform: translate3d(3%, -2%, 0) scale(1.06);
       }
     }
 
@@ -189,14 +187,10 @@
 
     <!-- 2. HERO SECTION -->
     <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-deep">
-      <img src="hero-wave.jpg" alt="LTM — Live in the Moment emerald silk wave backdrop"
-        class="hero-wave absolute inset-0 w-full h-full object-cover opacity-75">
-      <div class="absolute inset-0 bg-gradient-to-b from-deep/70 via-forest/40 to-deep"></div>
-
-      <div class="logo-spin-wrap relative z-10 max-w-5xl mx-auto px-6 text-center pt-16">
-        <img src="ltm-logo.png" alt="LTM — Live in the Moment"
-          class="hero-anim logo-spin-360 h-52 sm:h-64 md:h-72 w-auto mx-auto object-contain drop-shadow-2xl">
-      </div>
+      <img src="hero-forest.jpg" alt="LTM — Live the Moment"
+        class="hero-natural absolute inset-0 w-full h-full object-cover">
+      <div class="forest-mist absolute inset-0"></div>
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-deep pointer-events-none"></div>
     </section>
 
     <!-- 3. ABOUT US — THE MEANING BEHIND LTM -->
