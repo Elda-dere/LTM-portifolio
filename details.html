@@ -243,9 +243,9 @@
         <div class="mb-14 reveal-up">
           <div class="flex items-center justify-between mb-4">
             <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">
-              3D Interactive Photo Showcase · Drag or Scroll to Rotate
+              3D Interactive Photo Showcase · Drag to Rotate · Click or Tap Any Photo for Full Screen
             </span>
-            <span class="text-xs text-cream/65">Sample Placeholders — Click a card below for details</span>
+            <span class="text-xs text-cream/65">Sample Placeholders</span>
           </div>
           <div id="showcase3dWrap">
             <canvas id="showcase3d"></canvas>
@@ -501,28 +501,39 @@
       </div>
     </footer>
 
-    <!-- EVENT GALLERY / DETAILS MODAL -->
+    <!-- FULL-SCREEN EVENT PHOTO LIGHTBOX -->
     <div v-if="activeEvent" @click.self="activeEvent = null"
-      class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div class="bg-deep border border-gold/40 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
-        <div class="relative h-72 sm:h-80">
-          <img :src="activeEvent.image" :alt="activeEvent.title" class="w-full h-full object-cover">
-          <button @click="activeEvent = null" type="button" aria-label="Close modal"
-            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-deep/85 border border-gold/40 text-cream hover:text-gold flex items-center justify-center">
-            ✕
-          </button>
-          <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-gold text-deep text-xs uppercase tracking-wider font-bold">
+      class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8 overflow-y-auto">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="px-3.5 py-1 rounded-full bg-gold text-deep text-xs uppercase tracking-wider font-bold">
             {{ activeEvent.category }}
           </span>
+          <span class="text-xs uppercase tracking-widest text-cream/65 hidden sm:inline">{{ activeEvent.sampleNote }}</span>
         </div>
-        <div class="p-6 sm:p-8 space-y-4">
-          <div class="text-xs uppercase tracking-widest text-gold">{{ activeEvent.sampleNote }}</div>
-          <h3 class="font-serif text-3xl text-cream">{{ activeEvent.title }}</h3>
-          <p class="text-cream/80 leading-relaxed">{{ activeEvent.details }}</p>
-          <div class="grid grid-cols-3 gap-3 pt-2">
-            <img v-for="(gImg, gi) in activeEvent.gallery" :key="gi" :src="gImg" :alt="activeEvent.title + ' gallery photo'"
-              class="h-24 w-full object-cover rounded-xl border border-gold/25">
-          </div>
+        <button @click="activeEvent = null" type="button" aria-label="Close full screen view"
+          class="w-11 h-11 rounded-full bg-deep/90 border border-gold/50 text-cream hover:bg-gold hover:text-deep transition-colors flex items-center justify-center text-lg">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex-1 flex items-center justify-center my-4">
+        <img :src="activeImage || activeEvent.image" :alt="activeEvent.title"
+          class="max-h-[68vh] max-w-full w-auto object-contain rounded-2xl shadow-2xl border border-gold/25">
+      </div>
+
+      <div class="max-w-4xl mx-auto w-full flex flex-col md:flex-row md:items-end justify-between gap-6 border-t border-gold/20 pt-5">
+        <div class="space-y-1.5">
+          <h3 class="font-serif text-3xl sm:text-4xl text-cream">{{ activeEvent.title }}</h3>
+          <p class="text-sm sm:text-base text-gold font-medium">{{ activeEvent.summary }}</p>
+          <p class="text-xs sm:text-sm text-cream/75 max-w-2xl leading-relaxed">{{ activeEvent.details }}</p>
+        </div>
+        <div class="flex gap-2.5 shrink-0">
+          <button v-for="(gImg, gi) in activeEvent.gallery" :key="gi" @click="activeImage = gImg" type="button"
+            class="rounded-xl overflow-hidden border-2 transition-all"
+            :class="(activeImage || activeEvent.image) === gImg ? 'border-gold scale-105' : 'border-gold/25 opacity-70 hover:opacity-100'">
+            <img :src="gImg" :alt="activeEvent.title + ' photo ' + (gi + 1)" class="w-16 h-12 object-cover">
+          </button>
         </div>
       </div>
     </div>
@@ -537,6 +548,7 @@
         const mobileMenu = ref(false);
         const selectedCategory = ref('All');
         const activeEvent = ref(null);
+        const activeImage = ref('');
         const submitted = ref(false);
 
         const eventsTrack = ref(null);
@@ -720,6 +732,7 @@
 
         function openEvent(ev) {
           activeEvent.value = ev;
+          activeImage.value = ev.image;
         }
 
         function submitForm() {
@@ -771,20 +784,49 @@
           centerLogo.scale.set(1.3, 1.3, 1);
           scene.add(centerLogo);
 
+          const raycaster = new THREE.Raycaster();
+          const pointer = new THREE.Vector2();
+
           let rotY = 0;
           let targetRotY = 0;
           let isDown = false;
+          let downX = 0;
+          let downY = 0;
           let lastX = 0;
+
+          function getHit(clientX, clientY) {
+            const rect = canvas.getBoundingClientRect();
+            pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, camera);
+            return raycaster.intersectObjects(cardPlanes, false);
+          }
 
           canvas.addEventListener('pointerdown', (e) => {
             isDown = true;
+            downX = e.clientX;
+            downY = e.clientY;
             lastX = e.clientX;
           });
-          window.addEventListener('pointerup', () => { isDown = false; });
-          window.addEventListener('pointermove', (e) => {
+          window.addEventListener('pointerup', (e) => {
             if (!isDown) return;
-            targetRotY += (e.clientX - lastX) * 0.008;
-            lastX = e.clientX;
+            isDown = false;
+            const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+            if (moved < 8) {
+              const hits = getHit(e.clientX, e.clientY);
+              if (hits.length && hits[0].object.userData.event) {
+                openEvent(hits[0].object.userData.event);
+              }
+            }
+          });
+          canvas.addEventListener('pointermove', (e) => {
+            if (isDown) {
+              targetRotY += (e.clientX - lastX) * 0.008;
+              lastX = e.clientX;
+            } else {
+              const hits = getHit(e.clientX, e.clientY);
+              canvas.style.cursor = hits.length ? 'pointer' : 'grab';
+            }
           }, { passive: true });
 
           function onResize() {
@@ -852,6 +894,7 @@
           eventsTrack,
           teamTrack,
           activeEvent,
+          activeImage,
           form,
           submitted,
           startDrag,
