@@ -161,7 +161,7 @@
     /* ================= STORY & STAGE ================= */
     #story {
       position: relative;
-      height: 640vh;
+      height: 260vh;
     }
 
     .stage {
@@ -1475,21 +1475,17 @@
   <!-- NAVIGATION -->
   <header class="nav">
     <a class="logo" href="#story">
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 2l12 7v14l-12 7-12-7V9z" fill="currentColor" />
-        <path d="M16 8c-4 4-5 9-1 16 1-5 4-9 8-11-3 0-5 1-7 3 0-3 0-5 0-8z" fill="#C8A96A" />
-      </svg>
-      <span>Mossline</span>
+      <img src="ltm-logo.png" alt="LTM" style="height:36px;width:auto;display:block">
     </a>
 
     <nav class="menu" aria-label="Primary">
-      <a href="#sol"><span>Solutions</span><span class="chev"></span></a>
-      <a href="#story"><span>Our tech</span><span class="chev"></span></a>
-      <a href="#sol"><span>Company</span><span class="chev"></span></a>
-      <a href="#sol"><span>Resources</span><span class="chev"></span></a>
+      <a href="#about"><span>About</span><span class="chev"></span></a>
+      <a href="#skills"><span>Skills</span><span class="chev"></span></a>
+      <a href="#gallery"><span>Work</span><span class="chev"></span></a>
+      <a href="#work"><span>Projects</span><span class="chev"></span></a>
     </nav>
 
-    <a class="cta" href="#sol">
+    <a class="cta" href="#contact">
       <span>LET'S TALK</span>
       <span class="cta-box">›</span>
     </a>
@@ -1583,148 +1579,12 @@ ELEV 842 M</pre>
         <img class="ltm-vision-bg" id="ltmVisionBg" src="ltm-vision.jpg" alt="LTM — Live the Moment">
       </div>
 
-      <!-- 7c. Layer L3: Accounting & Hotspots -->
-      <div class="layer l3" id="l3">
-        <p class="acct" id="acct"></p>
-
-        <div class="hs" style="left:12%;top:58%">
-          <span class="hs-dot"></span>
-          <span class="hs-lbl">Soil carbon<em>+3.8 t/ha</em></span>
-        </div>
-        <div class="hs" style="left:33%;top:41%">
-          <span class="hs-dot"></span>
-          <span class="hs-lbl">Canopy moisture<em>71 % RH</em></span>
-        </div>
-        <div class="hs" style="left:70%;top:66%">
-          <span class="hs-dot"></span>
-          <span class="hs-lbl">Species index<em>214 taxa</em></span>
-        </div>
-        <div class="hs" style="left:83%;top:47%">
-          <span class="hs-dot"></span>
-          <span class="hs-lbl">Microclimate<em>14.2 °C</em></span>
-        </div>
-      </div>
-
-      <!-- 7d. Layer L4: Station -->
-      <div class="layer l4" id="l4">
-        <div class="cred" id="cred">
-          <span class="cred-tag">✕ Field station 07</span>
-          Scientific credibility for corporate climate action
-        </div>
-
-        <div class="card-carbon" id="cardCarbon">
-          <h4>Accumulated carbon<br>balance</h4>
-          <div class="card-note">Plot 07 · 12 months</div>
-          <div class="card-num-row">
-            <span class="card-num" id="carbonNum">0</span>
-            <span class="card-unit">tCO₂e</span>
-          </div>
-          <span class="chip card-delta">+2.6 tCO₂e</span>
-          <svg width="220" height="70" viewBox="0 0 220 70" style="width:100%;height:auto;display:block">
-            <polyline id="sparkLine" fill="none" stroke="#C8A96A" stroke-width="1.6"
-              points="0,60 30,55 60,57 90,44 120,46 150,30 180,24 214,10" />
-            <circle cx="90" cy="44" r="2.4" fill="#F7F6F1" />
-            <circle cx="150" cy="30" r="2.4" fill="#F7F6F1" />
-            <circle cx="214" cy="10" r="3.4" fill="#C8A96A" />
-          </svg>
-          <div class="card-foot">Q1 · Q2 · Q3 · Q4</div>
-        </div>
-
-        <div class="feats" id="feats">
-          <div class="feat"><span class="feat-idx">01</span><span>Gold-standard observation system</span><span class="feat-arr">→</span></div>
-          <div class="feat"><span class="feat-idx">02</span><span>World-class atmospheric monitoring (AMRV)</span><span class="feat-arr">→</span></div>
-          <div class="feat"><span class="feat-idx">03</span><span>Integrated algorithmic processing</span><span class="feat-arr">→</span></div>
-          <div class="feat"><span class="feat-idx">04</span><span>Blockchain-secured traceability</span><span class="feat-arr">→</span></div>
-          <div class="feat"><span class="feat-idx">05</span><span>Built for scale and complexity</span><span class="feat-arr">→</span></div>
-        </div>
-      </div>
-
       <!-- 8. Progress Bar -->
       <div class="prog">
         <div class="prog-bar" id="progBar"></div>
       </div>
     </div>
   </main>
-
-  <!-- SOLUTIONS SECTION -->
-  <section id="sol">
-    <div class="sol-head">
-      <div>
-        <span class="chip">Our solutions</span>
-        <h2>Validating what the ecosystem does naturally</h2>
-      </div>
-      <p class="sol-desc">
-        Field sensors, atmospheric flux towers and satellite data fused into one auditable record — so every tonne you
-        report can be traced back to the ground it came from.
-      </p>
-    </div>
-
-    <div class="sol-cards">
-      <article class="sol-card">
-        <div class="sol-bg"
-          style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82');background-position:22% 70%;background-size:260%">
-        </div>
-        <div class="sol-ov"></div>
-        <div class="sol-top">
-          <span class="mono">[Nature-based solutions]</span>
-          <span class="sol-arr">→</span>
-        </div>
-        <div class="sol-bot">
-          <h3>Forest &amp; peatland<br>carbon projects</h3>
-          <p>Continuous flux measurement replaces sampled estimates, so credits reflect what the land actually absorbs.</p>
-        </div>
-      </article>
-
-      <article class="sol-card">
-        <div class="sol-bg"
-          style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025545_b003e5cc-e68f-4fee-b686-c217a5d81eea.png&w=1400&q=82');background-position:50% 50%;background-size:190%">
-        </div>
-        <div class="sol-ov"></div>
-        <div class="sol-top">
-          <span class="mono">[Supply chain solutions]</span>
-          <span class="sol-arr">→</span>
-        </div>
-        <div class="sol-bot">
-          <h3>Scope 3 sourcing<br>verification</h3>
-          <p>Trace commodities to the plots that grew them, with deforestation-free evidence attached to every shipment.</p>
-        </div>
-      </article>
-
-      <article class="sol-card">
-        <div class="sol-bg"
-          style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261106_025630_9a37a1e0-2547-4973-8160-c75205993914.png&w=1400&q=82');background-position:62% 30%;background-size:230%">
-        </div>
-        <div class="sol-ov"></div>
-        <div class="sol-top">
-          <span class="mono">[Biodiversity credits]</span>
-          <span class="sol-arr">→</span>
-        </div>
-        <div class="sol-bot">
-          <h3>Living species<br>baselines</h3>
-          <p>Acoustic and eDNA monitoring builds a measurable biodiversity baseline you can report against year over year.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="stats" id="stats">
-      <div class="stat">
-        <div class="stat-num" data-target="1240" data-dec="0" data-comma="1">0</div>
-        <div class="stat-lbl">Sensors deployed</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" data-target="38" data-dec="0" data-comma="0">0</div>
-        <div class="stat-lbl">Countries monitored</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" data-target="2.1" data-dec="1" data-comma="0">0.0</div>
-        <div class="stat-lbl">Mt CO₂e verified</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num" data-target="99.4" data-dec="1" data-comma="0">0.0</div>
-        <div class="stat-lbl">% Data uptime</div>
-      </div>
-    </div>
-  </section>
 
   <div class="ltm-portfolio" id="portfolio">
 <section id="about">
@@ -1887,49 +1747,6 @@ ELEV 842 M</pre>
       const seg = (p, a, b) => clamp((p - a) / (b - a));
       const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-      /* ================= POPULATE ACCOUNTING WORDS ================= */
-      const acctEl = document.getElementById('acct');
-      const acctText = 'Our ecosystem-level accounting translates complex field science into verifiable, compliance-ready metrics — so you can drive measurable results, not just reports.';
-      acctEl.innerHTML = acctText.split(' ').map((w) => `<span>${w}</span>`).join(' ');
-      const acctWords = [...acctEl.querySelectorAll('span')];
-
-      /* ================= INTERACTIONS: HOTSPOTS, FEATURES, CARDS ================= */
-      const hotspots = [...document.querySelectorAll('.hs')];
-      hotspots.forEach((h) => {
-        h.addEventListener('click', () => {
-          const wasOn = h.classList.contains('on');
-          hotspots.forEach((x) => x.classList.remove('on'));
-          if (!wasOn) h.classList.add('on');
-        });
-      });
-
-      const feats = [...document.querySelectorAll('.feat')];
-      feats.forEach((f) => {
-        f.addEventListener('click', () => {
-          const wasOn = f.classList.contains('on');
-          feats.forEach((x) => x.classList.remove('on'));
-          if (!wasOn) f.classList.add('on');
-        });
-      });
-
-      document.querySelectorAll('.sol-card').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - .5;
-          const y = (e.clientY - r.top) / r.height - .5;
-          card.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-        });
-        card.addEventListener('pointerleave', () => {
-          card.style.transform = '';
-        });
-      });
-
-      /* ================= SPARKLINE SETUP ================= */
-      const sparkLine = document.getElementById('sparkLine');
-      const sparkLen = sparkLine.getTotalLength();
-      sparkLine.style.strokeDasharray = sparkLen;
-      sparkLine.style.strokeDashoffset = sparkLen;
-
       /* ================= HERO LAYOUT ================= */
       const heroCopy = document.getElementById('heroCopy');
       const heroH1 = document.getElementById('heroH1');
@@ -2091,58 +1908,21 @@ ELEV 842 M</pre>
         y: parseFloat(el.dataset.y),
         d: parseFloat(el.dataset.d)
       }));
-      const rockLtm = document.getElementById('rockLtm');
-      const rockLtmRock = document.getElementById('rockLtmRock');
-      const rockLtmLogo = document.getElementById('rockLtmLogo');
-
       const l0 = document.getElementById('l0');
       const l1 = document.getElementById('l1');
       const l2 = document.getElementById('l2');
-      const l3 = document.getElementById('l3');
-      const l4 = document.getElementById('l4');
 
       const hud = document.getElementById('hud');
       const caption = document.getElementById('caption');
       const scrollHint = document.getElementById('scrollHint');
 
-      const vChip = document.getElementById('vChip');
-      const vWords = [...document.querySelectorAll('#vTitle span')];
-      const vSub = document.getElementById('vSub');
-
-      const cred = document.getElementById('cred');
-      const cardCarbon = document.getElementById('cardCarbon');
-      const carbonNum = document.getElementById('carbonNum');
       const progBar = document.getElementById('progBar');
-
-      const sol = document.getElementById('sol');
-      const statNums = [...document.querySelectorAll('.stat-num')];
-      let statsStarted = false;
 
       let mx = 0, my = 0, sx = 0, sy = 0;
       window.addEventListener('pointermove', (e) => {
         mx = e.clientX / window.innerWidth - .5;
         my = e.clientY / window.innerHeight - .5;
       }, { passive: true });
-
-      function animateStats() {
-        const start = performance.now();
-        const dur = 1600;
-        function step(now) {
-          const t = clamp((now - start) / dur);
-          const e = ease(t);
-          statNums.forEach((el) => {
-            const target = parseFloat(el.dataset.target);
-            const dec = parseInt(el.dataset.dec, 10);
-            const useComma = el.dataset.comma === '1';
-            const val = target * e;
-            el.textContent = useComma
-              ? Math.round(val).toLocaleString('en-US')
-              : val.toFixed(dec);
-          });
-          if (t < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
 
       let sp = 0;
       let lastT = performance.now();
@@ -2209,66 +1989,18 @@ ELEV 842 M</pre>
         fog.style.opacity = fg.toFixed(3);
         fog.style.transform = `translate3d(calc(${((fg - 1) * 18).toFixed(2)}vw + ${(sx * -10).toFixed(2)}vw), ${(sy * -6).toFixed(2)}px, 0)`;
 
-        /* L2: LTM Vision Full-Bleed Image */
-        const vIn = seg(sp, .16, .27);
-        const vOut = seg(sp, .34, .42);
-        const vVis = vIn > 0 && vOut < 1;
+        /* L2: LTM Vision Full-Bleed Image (stays visible into portfolio) */
+        const vIn = seg(sp, .45, .75);
+        const vVis = vIn > 0;
         l2.style.visibility = vVis ? 'visible' : 'hidden';
         if (vVis) {
-          const op = ease(vIn) * (1 - ease(vOut));
+          const op = ease(vIn);
           const sc = 1.06 - 0.06 * ease(vIn);
           l2.style.opacity = op.toFixed(3);
           l2.style.transform = `translate3d(${(-sx * 12).toFixed(2)}px, ${(-sy * 8).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
         }
 
-        /* L3: Accounting & Hotspots */
-        const aIn = seg(sp, .45, .55);
-        const aOut = seg(sp, .63, .68);
-        const aVis = aIn > 0 && aOut < 1;
-        l3.style.visibility = aVis ? 'visible' : 'hidden';
-        if (aVis) {
-          const count = acctWords.length;
-          acctWords.forEach((w, i) => {
-            const k = clamp(aIn * 2.2 - (i / count) * 1.2);
-            w.style.opacity = ((.15 + .85 * k) * (1 - aOut)).toFixed(3);
-            w.style.filter = `blur(${((1 - k) * 6 + aOut * 10).toFixed(2)}px)`;
-          });
-          hotspots.forEach((hs, i) => {
-            const k = seg(sp, .49 + i * .02, .53 + i * .02);
-            const sc = k * (1 - aOut);
-            hs.style.transform = `translate3d(${(sx * -30).toFixed(2)}px, ${(sy * -20).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
-          });
-        }
-
-        /* L4: Station */
-        const sIn = seg(sp, .72, .82);
-        l4.style.visibility = sIn <= 0 ? 'hidden' : 'visible';
-        if (sIn > 0) {
-          cred.style.opacity = sIn.toFixed(3);
-          cred.style.transform = `translate3d(0, ${((1 - sIn) * 30).toFixed(2)}px, 0)`;
-          cred.style.filter = `blur(${((1 - sIn) * 8).toFixed(2)}px)`;
-
-          const cIn = ease(seg(sp, .74, .86));
-          cardCarbon.style.opacity = cIn.toFixed(3);
-          cardCarbon.style.transform = `translate3d(${(sx * -14).toFixed(2)}px, ${((1 - cIn) * 60 + sy * -10).toFixed(2)}px, 0) perspective(800px) rotateY(${(sx * 8).toFixed(2)}deg) rotateX(${(-sy * 8).toFixed(2)}deg)`;
-
-          carbonNum.textContent = Math.round(24 * seg(sp, .76, .9));
-          sparkLine.style.strokeDashoffset = (sparkLen * (1 - seg(sp, .77, .92))).toFixed(2);
-
-          feats.forEach((f, i) => {
-            const k = ease(seg(sp, .76 + i * .025, .82 + i * .025));
-            f.style.opacity = k.toFixed(3);
-            f.style.transform = `translateX(${((1 - k) * 40).toFixed(2)}px)`;
-          });
-        }
-
         progBar.style.transform = `scaleX(${sp.toFixed(4)})`;
-
-        /* Solutions Stats Trigger */
-        if (!statsStarted && sol.getBoundingClientRect().top <= window.innerHeight * .6) {
-          statsStarted = true;
-          animateStats();
-        }
 
         requestAnimationFrame(tick);
       }
