@@ -901,41 +901,14 @@
               }
             );
 
-            gsap.from('#events article', {
-              y: 40,
-              opacity: 0,
-              duration: 0.75,
-              stagger: 0.1,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: '#events',
-                start: 'top 72%',
-                once: true
-              }
-            });
-
-            gsap.from('#team article', {
-              y: 40,
-              opacity: 0,
-              duration: 0.75,
-              stagger: 0.1,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: '#team',
-                start: 'top 75%',
-                once: true
-              }
-            });
-
             document.querySelectorAll('.reveal-up').forEach((el) => {
               gsap.from(el, {
-                y: 36,
-                opacity: 0,
-                duration: 0.85,
+                y: 24,
+                duration: 0.75,
                 ease: 'power3.out',
                 scrollTrigger: {
                   trigger: el,
-                  start: 'top 84%',
+                  start: 'top 95%',
                   once: true
                 }
               });
