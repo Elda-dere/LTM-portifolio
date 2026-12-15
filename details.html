@@ -323,8 +323,8 @@
           <article v-for="member in team" :key="member.role"
             class="snap-start flex-none w-[78vw] sm:w-[300px] rounded-2xl overflow-hidden bg-deep border border-gold/25 hover:border-gold transition-all duration-300 group">
             <div class="relative aspect-[3/4] overflow-hidden bg-forest/60">
-              <img :src="member.portrait" :alt="member.role + ' placeholder portrait'"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+              <img :src="member.portrait" :alt="member.name + ' — ' + member.role"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-deep via-transparent to-transparent"></div>
               <span
                 class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold text-deep text-[11px] uppercase tracking-wider font-bold">
@@ -669,33 +669,33 @@
         const team = ref([
           {
             role: 'President',
-            name: '[Full Name Placeholder]',
-            intro: 'Placeholder introduction — replace with LTM President bio and portrait.',
-            portrait: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80'
+            name: 'Kidist Samuel',
+            intro: 'Leading LTM’s vision, partnerships, and strategic direction across every event and technology initiative.',
+            portrait: 'team-kidist.jpg'
           },
           {
             role: 'Vice President',
-            name: '[Full Name Placeholder]',
-            intro: 'Placeholder introduction — replace with LTM Vice President bio and portrait.',
-            portrait: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80'
-          },
-          {
-            role: 'Coordinator',
-            name: '[Full Name Placeholder]',
-            intro: 'Placeholder introduction — replace with LTM Coordinator bio and portrait.',
-            portrait: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=80'
-          },
-          {
-            role: 'Secretary',
-            name: '[Full Name Placeholder]',
-            intro: 'Placeholder introduction — replace with LTM Secretary bio and portrait.',
-            portrait: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=80'
+            name: 'Betelhem Mulatu',
+            intro: 'Overseeing operations, creative standards, and client experience to ensure every moment shines.',
+            portrait: 'team-betelhem.jpg'
           },
           {
             role: 'Finance Manager',
-            name: '[Full Name Placeholder]',
-            intro: 'Placeholder introduction — replace with LTM Finance Manager bio and portrait.',
-            portrait: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80'
+            name: 'Nathenael Shuma',
+            intro: 'Managing event budgets, financial planning, and transparent resource allocation.',
+            portrait: 'team-nathenael.jpg'
+          },
+          {
+            role: 'Secretary',
+            name: 'Dan Abrhame',
+            intro: 'Coordinating documentation, communications, and executive scheduling for smooth execution.',
+            portrait: 'team-dan.jpg'
+          },
+          {
+            role: 'Coordinator',
+            name: 'Nahome Teshome',
+            intro: 'Directing on-site logistics, vendor timelines, and live event flow from start to finish.',
+            portrait: 'team-nahome.jpg'
           }
         ]);
 
