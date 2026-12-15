@@ -192,6 +192,14 @@
       margin-bottom: 22px;
     }
 
+    .agency-logo {
+      width: clamp(88px, 9.5vw, 128px);
+      height: auto;
+      display: block;
+      margin-bottom: 22px;
+      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .42));
+    }
+
     .agency-title {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-weight: 500;
@@ -219,7 +227,15 @@
         align-items: flex-start;
       }
 
-      .agency-title {
+      .agency-logo {
+      width: clamp(88px, 9.5vw, 128px);
+      height: auto;
+      display: block;
+      margin-bottom: 22px;
+      filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .42));
+    }
+
+    .agency-title {
         font-size: clamp(34px, 10.5vw, 54px);
       }
     }
@@ -1609,7 +1625,7 @@
   <!-- NAVIGATION -->
   <header class="nav">
     <a class="logo" href="#hero" aria-label="LTM — Live the Moment">
-      <img src="ltm-logo.png" alt="LTM" style="height:36px;width:auto;display:block">
+      <img src="ltm-logo.png" alt="LTM" style="height:clamp(46px,5.5vw,64px);width:auto;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))">
     </a>
 
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu">
@@ -1632,6 +1648,7 @@
     <canvas id="heroSpiral"></canvas>
 
     <div class="agency-copy">
+      <img class="agency-logo" src="ltm-logo.png" alt="LTM — Live the Moment">
       <h1 class="agency-title">LIVE IN<br>THE MOMENT</h1>
     </div>
   </section>
@@ -1866,15 +1883,14 @@
         const ribbon = new THREE.Mesh(ribbonGeo, matEmerald);
         spiralGroup.add(ribbon);
 
-        /* LTM Logo floating on the spiral steps */
-        const logoTex = new THREE.TextureLoader().load('ltm-logo.png');
-        const logoMat = new THREE.SpriteMaterial({
-          map: logoTex,
-          transparent: true
+        /* Moving pearl sphere rolling along the spiral steps */
+        const sphereMat = new THREE.MeshStandardMaterial({
+          color: 0xf4f2eb,
+          roughness: 0.16,
+          metalness: 0.08
         });
-        const logoSprite = new THREE.Sprite(logoMat);
-        logoSprite.scale.set(1.28, 1.28, 1);
-        spiralGroup.add(logoSprite);
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.46, 36, 36), sphereMat);
+        spiralGroup.add(sphere);
 
         function resize() {
           const w = window.innerWidth;
@@ -1900,11 +1916,15 @@
         }, { passive: true });
 
         function animate(now) {
-          const sT = 0.52 + Math.sin(now * 0.00055) * 0.05;
+          /* Continuously glide & roll up and down the spiral staircase */
+          const wave = 0.5 - 0.5 * Math.cos(now * 0.00075);
+          const sT = 0.12 + 0.76 * wave;
           const sAngle = sT * Math.PI * 2 * turns - 1.1;
-          const sY = (sT - 0.5) * totalHeight + 0.72;
+          const sY = (sT - 0.5) * totalHeight + 0.62;
           const sR = 2.45;
-          logoSprite.position.set(Math.cos(sAngle) * sR, sY, Math.sin(sAngle) * sR);
+          sphere.position.set(Math.cos(sAngle) * sR, sY, Math.sin(sAngle) * sR);
+          sphere.rotation.x = sT * 18;
+          sphere.rotation.z = -sT * 12;
 
           spiralGroup.rotation.y += (mx * 0.28 - spiralGroup.rotation.y) * 0.05;
           spiralGroup.rotation.x += (my * 0.12 - spiralGroup.rotation.x) * 0.05;
