@@ -1,5 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/details.html" }
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/details", "destination": "/", "permanent": true }
   ]
 }
