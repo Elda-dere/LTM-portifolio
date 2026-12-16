@@ -1,0 +1,13 @@
+{
+  "name": "ltm-live-in-the-moment",
+  "private": true,
+  "description": "LTM — Live in the Moment: event management & technology website",
+  "scripts": {
+    "css": "tailwindcss -i src/input.css -o assets/css/site.css --minify",
+    "css:watch": "tailwindcss -i src/input.css -o assets/css/site.css --watch",
+    "serve": "npx --yes serve -l 4173 ."
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
